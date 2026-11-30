@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#23402e">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>Registrar · Insetário</title>
+</head>
+<body data-pagina="novo">
+  <header><h1>Insetário</h1><p>Achou um inseto? Registre aqui</p></header>
+  <main>
+    <h2>Novo registro</h2>
+    <form id="form">
+      <label for="nome">Nome do inseto</label>
+      <input id="nome" required placeholder="Ex.: Joaninha">
+
+      <label for="cient">Nome científico (opcional)</label>
+      <input id="cient" placeholder="Ex.: Coccinellidae">
+
+      <label for="info">Anotações</label>
+      <textarea id="info" rows="3" placeholder="Onde estava? O que ele fazia?"></textarea>
+
+      <label>Foto</label>
+      <video id="video" autoplay playsinline hidden></video>
+      <img id="previa" alt="Foto tirada" hidden>
+      <canvas id="canvas" hidden></canvas>
+      <button type="button" id="btn-camera" class="secundario">📷 Abrir câmera</button>
+      <button type="button" id="btn-foto" class="secundario" hidden>Tirar foto</button>
+
+      <label>Localização</label>
+      <button type="button" id="btn-gps" class="secundario">📍 Usar minha localização</button>
+      <p id="local-texto" class="aviso" hidden></p>
+
+      <button type="submit" class="principal">Salvar no catálogo</button>
+    </form>
+  </main>
+  <nav>
+    <a href="index.html"><span>📖</span>Catálogo</a>
+    <a href="novo.html" class="atual"><span>📷</span>Registrar</a>
+    <a href="favoritos.html"><span>♥</span>Favoritos</a>
+    <a href="sobre.html"><span>ℹ️</span>Sobre</a>
+  </nav>
+  <script src="./js/app.js"></script>
+  <script src="./js/novo.js"></script>
+</body>
+</html>
