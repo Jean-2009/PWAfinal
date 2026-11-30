@@ -1,4 +1,4 @@
-const CACHE = "insetario-v1";
+const CACHE = "insetario-v3";
 const ARQUIVOS = [
   "./", "./index.html", "./favoritos.html", "./novo.html", "./sobre.html",
   "./css/style.css", "./js/app.js", "./js/novo.js",

@@ -49,3 +49,6 @@ nav a span { display: block; font-size: 1.3rem; }
 nav a.atual { color: var(--branco); font-weight: 700; background: var(--verde-claro); }
 @media (min-width: 700px) { header, main { padding-left: 32px; padding-right: 32px; } }
 @media (prefers-reduced-motion: no-preference) { button { transition: transform .1s; } button:active { transform: scale(.96); } }
+
+.excluir { margin-top: 12px; padding: 8px 12px; border: 2px solid var(--joaninha); border-radius: 10px; background: transparent; color: var(--joaninha); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.excluir:hover { background: var(--joaninha); color: var(--branco); }

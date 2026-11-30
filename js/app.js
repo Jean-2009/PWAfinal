@@ -27,6 +27,12 @@ function alternarFavorito(id) {
   gravar("favs", favs);
 }
 
+function excluirInseto(id) {
+  const meus = ler("meus", []).filter((i) => i.id !== id);
+  gravar("meus", meus);
+  gravar("favs", favoritos().filter((f) => f !== id));
+}
+
 // Usado pela página "Registrar" (novo.js)
 function salvarInseto(inseto) {
   const meus = ler("meus", []);
@@ -62,6 +68,10 @@ function criarCard(i) {
     : `<div class="emoji" aria-hidden="true">${i.emoji}</div>`;
   const local = i.local ? `<div class="meta">📍 ${esc(i.local)}</div>` : "";
   const data = i.data ? `<div class="meta">📅 Achado em ${esc(i.data)}</div>` : "";
+  // só os registros criados pelo usuário (id começa com "u") podem ser excluídos
+  const excluir = i.id.startsWith("u")
+    ? `<button class="excluir" data-id="${i.id}">🗑 Excluir</button>`
+    : "";
   return `
     <article class="card">
       <button class="fav ${ehFav ? "ativo" : ""}" data-id="${i.id}" aria-label="Favoritar ${esc(i.nome)}">${ehFav ? "♥" : "♡"}</button>
@@ -70,6 +80,7 @@ function criarCard(i) {
       <p class="cient">${esc(i.cient || "")}</p>
       <p>${esc(i.info || "")}</p>
       ${local}${data}
+      ${excluir}
     </article>`;
 }
 
@@ -96,6 +107,14 @@ function iniciarCatalogo() {
   }
 
   destino.addEventListener("click", (e) => {
+    const botaoExcluir = e.target.closest(".excluir");
+    if (botaoExcluir) {
+      if (confirm("Excluir este registro?")) {
+        excluirInseto(botaoExcluir.dataset.id);
+        desenhar();
+      }
+      return;
+    }
     const botao = e.target.closest(".fav");
     if (!botao) return;
     alternarFavorito(botao.dataset.id);
